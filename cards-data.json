@@ -1,0 +1,202 @@
+{
+ "cards": [
+  {
+   "num": 0,
+   "name": "The Fool",
+   "slug": "the-fool",
+   "keyword": "BEGINNINGS",
+   "image": "cards/the-fool.webp",
+   "free": "You asked before you were ready, and that is the whole point of this card. The Fool is the moment before the map exists, when the step gets taken on curiosity rather than proof. Something in your question is still unformed, and that is not a flaw to fix yet — it is the raw material. Move, but travel light: carry the question, not the entire plan.",
+   "hook": "The Fool tells you to move. It does not tell you where the edge actually is — that is the next card."
+  },
+  {
+   "num": 1,
+   "name": "The Magician",
+   "slug": "the-magician",
+   "keyword": "RESOURCEFULNESS",
+   "image": "cards/the-magician.webp",
+   "free": "Everything you need is already on the table; the question is whether you will pick it up. The Magician is the card of translation — turning what you know into something that exists outside your head. You are not missing a resource. You are missing one sentence that names what you are building. Say it plainly, then let the first rough piece of it be visible to someone else.",
+   "hook": "Every magician keeps one card face-down. Yours is the one you keep reshuffling."
+  },
+  {
+   "num": 2,
+   "name": "The High Priestess",
+   "slug": "the-high-priestess",
+   "keyword": "INTUITION",
+   "image": "cards/the-high-priestess.webp",
+   "free": "You already know. That is the uncomfortable part of this card — the answer is not hidden from you, it is just not yet allowed to be spoken. The High Priestess sits between what is said and what is understood, and she is in no hurry. Give the question quiet instead of more input. Something is forming underneath it, and noise is what keeps it down.",
+   "hook": "The free card names what you know. The full reading names what you are protecting by not knowing it."
+  },
+  {
+   "num": 3,
+   "name": "The Empress",
+   "slug": "the-empress",
+   "keyword": "NURTURE",
+   "image": "cards/the-empress.webp",
+   "free": "Something in your question needs tending, not deciding. The Empress is the card of growth that keeps its own schedule — you can water it, you cannot rush it. Look at what is already alive around this question, including the small and unglamorous parts. That is where the work is. Nourish the thing that is growing instead of redesigning the thing that is not.",
+   "hook": "The Empress is clear about what to grow. The full reading is where the when lives."
+  },
+  {
+   "num": 4,
+   "name": "The Emperor",
+   "slug": "the-emperor",
+   "keyword": "AUTHORITY",
+   "image": "cards/the-emperor.webp",
+   "free": "This card asks who is in charge, and the honest answer may be no one. The Emperor is structure, boundary, and the decision to stop negotiating with yourself. Your question probably does not need more feeling; it needs a rule. Name the line you will not cross, the hour you will protect, or the thing you will stop explaining. Authority here is self-issued, and it is the only kind that holds.",
+   "hook": "You already know the rule you need. The paid read is the part where you actually write it down."
+  },
+  {
+   "num": 5,
+   "name": "The Hierophant",
+   "slug": "the-hierophant",
+   "keyword": "TRADITION",
+   "image": "cards/the-hierophant.webp",
+   "free": "There is a tradition here you have been treating as optional. The Hierophant is the card of inherited method — the teacher, the system, the way it has been done long enough to be worth understanding before you break it. Your question may be asking for originality when it is actually asking for foundation. Learn the standard first; you will know what to keep once you can do it properly.",
+   "hook": "The Hierophant shows you the door. The full reading shows you which parts of the tradition are actually load-bearing."
+  },
+  {
+   "num": 6,
+   "name": "The Lovers",
+   "slug": "the-lovers",
+   "keyword": "ALIGNMENT",
+   "image": "cards/the-lovers.webp",
+   "free": "This is a card about alignment, not romance, though it often arrives disguised as one. The Lovers ask whether what you want, what you say, and what you do are the same thing. Somewhere in your question there is a small contradiction you have been polite about. Naming it is not a betrayal of anyone. It is the only way the choice stops costing you twice.",
+   "hook": "Two paths, one card. The paid read is the one that tells you what each of them costs."
+  },
+  {
+   "num": 7,
+   "name": "The Chariot",
+   "slug": "the-chariot",
+   "keyword": "MOMENTUM",
+   "image": "cards/the-chariot.webp",
+   "free": "Momentum is available, but momentum is not direction. The Chariot is willpower harnessed to a destination — two forces pulling, one driver deciding. Your question already has energy around it; what it lacks is a finish line specific enough to steer by. Pick the destination, not the feeling. Then let the noise on either side of the road be noise.",
+   "hook": "The Chariot gives you speed. The full reading names the turn you keep missing."
+  },
+  {
+   "num": 8,
+   "name": "Strength",
+   "slug": "strength",
+   "keyword": "PATIENCE",
+   "image": "cards/strength.webp",
+   "free": "The lion is not the problem. Strength is the quiet kind of control — patience applied to something wild, including your own appetite, fear, or temper. Your question is probably asking for force when it is asking for steadiness. Nothing here is won by pushing harder. It is won by staying in the room long enough for the thing to trust you.",
+   "hook": "Strength is clear about how. The paid read is the \"how long\" you are actually asking about."
+  },
+  {
+   "num": 9,
+   "name": "The Hermit",
+   "slug": "the-hermit",
+   "keyword": "SOLITUDE",
+   "image": "cards/the-hermit.webp",
+   "free": "Step back before you step anywhere. The Hermit is deliberate distance — the lantern only lights one pace ahead, and that is enough. Your question has too many voices in it, most of them borrowed. Take a walk that is not a commute. Sit with the version of the question that has no audience. Clarity arrives quietly here, and only after the noise has had a chance to leave.",
+   "hook": "The Hermit shows you the lantern. The card underneath shows you what you are walking away from."
+  },
+  {
+   "num": 10,
+   "name": "Wheel of Fortune",
+   "slug": "wheel-of-fortune",
+   "keyword": "CHANGE",
+   "image": "cards/wheel-of-fortune.webp",
+   "free": "Something is already turning. The Wheel is the card of conditions you did not set — the timing, the market, other people's decisions. You are not in charge of the turn, only of your position on it. Look at what has changed recently without your permission; that is the real material of your question. Stop trying to hold the wheel still. Get ready to move with it.",
+   "hook": "The Wheel shows the turn. The paid read is where you find out where on it you are standing."
+  },
+  {
+   "num": 11,
+   "name": "Justice",
+   "slug": "justice",
+   "keyword": "TRUTH",
+   "image": "cards/justice.webp",
+   "free": "This is a card of consequence, not punishment. Justice asks what is actually true once you take the story out of it — what was agreed, what was owed, what you have been rounding in your own favor. Your question has a ledger in it somewhere, and the answer is usually the fair one rather than the comfortable one. Be exact. Precision here is a kindness, mostly to you.",
+   "hook": "Justice tells you the verdict. The full reading tells you what it costs to accept it."
+  },
+  {
+   "num": 12,
+   "name": "The Hanged Man",
+   "slug": "the-hanged-man",
+   "keyword": "SURRENDER",
+   "image": "cards/the-hanged-man.webp",
+   "free": "Nothing is moving, and that may be the message. The Hanged Man is voluntary suspension — seeing the question upside down because the right way up has stopped working. This is not a stall; it is a change of perspective that only happens if you stop struggling. Let the question hang. Look at what is true from here that was not true from there.",
+   "hook": "One card, two readings: surrender or delay. The paid read tells you which one you are in."
+  },
+  {
+   "num": 13,
+   "name": "Death",
+   "slug": "death",
+   "keyword": "TRANSITION",
+   "image": "cards/death.webp",
+   "free": "Something has already ended; the question is whether you have noticed. Death is rarely literal and always about transition — the version of the situation that no longer exists. Your question is probably about reviving something that is finished rather than building what comes after. Grieve it properly. Then look at what is actually available now, which is usually more than you expected.",
+   "hook": "Death shows you the door closing. The card under it shows you the room you have not looked at yet."
+  },
+  {
+   "num": 14,
+   "name": "Temperance",
+   "slug": "temperance",
+   "keyword": "BALANCE",
+   "image": "cards/temperance.webp",
+   "free": "The answer here is a blend, not a choice. Temperance is patient mixing — pouring between two cups until the proportions are right, which takes longer than deciding and lasts longer too. Your question has two things in it that you have been treating as opposites. They are not. Test small proportions, adjust, repeat. What you are making does not exist yet, and it is not supposed to.",
+   "hook": "Temperance gives you the method. The full reading gives you the proportions."
+  },
+  {
+   "num": 15,
+   "name": "The Devil",
+   "slug": "the-devil",
+   "keyword": "ATTACHMENT",
+   "image": "cards/the-devil.webp",
+   "free": "There is a chain in this card, and the important detail is that it is loose. The Devil is about the arrangement you keep choosing — the habit, the bargain, the thing you call \"just how it is.\" Your question likely has a trade in it that stopped being worth the price a while ago. You are not trapped; you are practiced. Look at what you are getting from staying exactly where you are.",
+   "hook": "The Devil shows you the chain. The paid read shows you the hand that is holding it."
+  },
+  {
+   "num": 16,
+   "name": "The Tower",
+   "slug": "the-tower",
+   "keyword": "UPHEAVAL",
+   "image": "cards/the-tower.webp",
+   "free": "Something is coming down, and it was not built to last anyway. The Tower is disruption that removes what was already unsound — sudden, uncomfortable, and often a relief later. Your question is probably not about preventing the collapse. It is about what you will stand on afterward. Do not rebuild the same structure in the same place. Look at what survived, because that is your actual foundation.",
+   "hook": "Two towers, two outcomes. The paid read tells you which one is yours."
+  },
+  {
+   "num": 17,
+   "name": "The Star",
+   "slug": "the-star",
+   "keyword": "HOPE",
+   "image": "cards/the-star.webp",
+   "free": "After the noise, this. The Star is quiet recovery — not a win, a return to being able to breathe and want things again. Your question is probably smaller than you have made it and more hopeful than you have allowed. Something is healing on its own schedule. Your job is not to accelerate it. It is to keep showing up, plainly, without needing it to be dramatic.",
+   "hook": "The Star shows the direction. The paid read is the distance."
+  },
+  {
+   "num": 18,
+   "name": "The Moon",
+   "slug": "the-moon",
+   "keyword": "ILLUSION",
+   "image": "cards/the-moon.webp",
+   "free": "Not everything in this question is what it looks like. The Moon is half-light — instinct that is right, imagination that is louder than it should be, and old fear wearing a familiar face. Do not decide in the fog. Gather one piece of actual information before you conclude anything. The feeling is real, and the feeling is not the same thing as the fact.",
+   "hook": "The Moon shows you the shape. The paid read shows you what is casting it."
+  },
+  {
+   "num": 19,
+   "name": "The Sun",
+   "slug": "the-sun",
+   "keyword": "CLARITY",
+   "image": "cards/the-sun.webp",
+   "free": "This is the clearest card in the deck, and it is asking you to stop bracing. The Sun is visibility, warmth, and the uncomplicated good you have been treating as temporary. Your question has a straightforward answer that you have been complicating as a way of staying safe. Say the obvious thing. Do the obvious thing. It is allowed to be this simple.",
+   "hook": "The Sun tells you it is fine. The paid read tells you what you are still hiding from it."
+  },
+  {
+   "num": 20,
+   "name": "Judgement",
+   "slug": "judgement",
+   "keyword": "RECKONING",
+   "image": "cards/judgement.webp",
+   "free": "Something is being called back. Judgement is the honest inventory — the moment you look at the whole of a situation, including the parts you filed away, and hear what it is actually asking. Your question is not new. It is a return, with more information this time. Answer the call you have been pretending not to hear. You already know which one it is.",
+   "hook": "Judgement shows you the call. The card beneath it shows you why you let it ring."
+  },
+  {
+   "num": 21,
+   "name": "The World",
+   "slug": "the-world",
+   "keyword": "COMPLETION",
+   "image": "cards/the-world.webp",
+   "free": "This is a completion card, and completion is uncomfortable. The World is the moment a thing is actually done — the trip, the project, the version of you that started it. Your question is probably about what comes after, and the honest answer is that this one has to close first. Finish it properly. The next door does not open while you are still holding this one.",
+   "hook": "One card, one ending. The paid read tells you what it is clearing the way for."
+  }
+ ]
+}

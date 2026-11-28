@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twofold — One card free. The full story, when you're ready.</title>
+<meta name="description" content="Twofold is a free tarot reading. Ask a question, draw one card from the 22-card Major Arcana. The full reading is $2.99, one time. No sign-up, no email, no subscription.">
+<style>
+  :root{
+    --navy:#101A33; --navy-2:#0B1326; --navy-3:#16233F;
+    --gold:#C9A227; --gold-soft:#D8BC5A; --gold-dim:#8C7422;
+    --cream:#F2EAD8; --cream-dim:#C9C2AE; --muted:#9AA3B8;
+    --line:rgba(201,162,39,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--navy); color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:17px;
+  }
+  img{max-width:100%; display:block}
+  a{color:var(--gold-soft)}
+  .wrap{max-width:640px; margin:0 auto; padding:0 20px 64px}
+  .eyebrow{
+    text-align:center; letter-spacing:.35em; font-size:12px; color:var(--gold);
+    text-transform:uppercase; margin:28px 0 6px;
+  }
+  .tagline{text-align:center; color:var(--muted); font-size:14px; margin:0 0 18px}
+  .hero-img{
+    width:100%; height:auto; aspect-ratio: 2 / 1; object-fit: contain;
+    border:1px solid var(--line); border-radius:6px; margin:0 auto 22px;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif; font-weight:400;
+    font-size:32px; line-height:1.25; text-align:center; margin:0 0 12px;
+  }
+  .subline{text-align:center; color:var(--cream-dim); margin:0 0 24px; font-size:17px}
+  .trust{
+    display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center;
+    list-style:none; margin:0 0 26px; padding:0; font-size:13px; color:var(--muted);
+  }
+  .trust li::before{content:"✦ "; color:var(--gold)}
+  label.q-label{display:block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:8px}
+  #question{
+    width:100%; background:var(--navy-2); border:1px solid var(--line); border-radius:6px;
+    color:var(--cream); font-size:17px; padding:14px 14px; font-family:inherit; resize:vertical;
+    min-height:56px;
+  }
+  #question::placeholder{color:#6B7390}
+  #question:focus{outline:2px solid var(--gold); outline-offset:1px}
+  .examples{margin:14px 0 4px}
+  .examples p{font-size:13px; color:var(--muted); margin:0 0 8px}
+  .chip{
+    display:block; width:100%; text-align:left; background:transparent;
+    border:1px solid var(--line); border-radius:999px; color:var(--cream-dim);
+    padding:10px 16px; margin:0 0 8px; font-size:15px; cursor:pointer; font-family:inherit;
+  }
+  .chip:hover{border-color:var(--gold); color:var(--cream)}
+  .error{color:#E8A33D; font-size:14px; min-height:22px; margin:6px 0 0}
+  .notice{text-align:center; color:#E8A33D; font-size:15px; margin:18px 0 0}
+  .btn{
+    display:block; width:100%; background:var(--gold); color:#101A33; border:0; border-radius:6px;
+    font-size:18px; font-weight:700; padding:16px 20px; cursor:pointer; font-family:inherit; margin-top:14px;
+  }
+  .btn:hover{background:var(--gold-soft)}
+  .btn:disabled{opacity:.55; cursor:default}
+  .btn-ghost{
+    background:transparent; color:var(--gold-soft); border:1px solid var(--line); font-weight:600;
+  }
+  .btn-ghost:hover{background:rgba(201,162,39,.12)}
+  .fineprint{text-align:center; color:var(--muted); font-size:13px; margin:14px 0 0}
+  .hidden{display:none !important}
+  section{margin-top:44px}
+  h2{
+    font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:26px;
+    line-height:1.3; margin:0 0 8px; text-align:center;
+  }
+  .center{text-align:center}
+  .muted{color:var(--muted)}
+  /* shuffle + pick */
+  .shuffle-box{text-align:center; padding:36px 0 8px}
+  .shuffle-box p{font-size:18px; color:var(--cream-dim)}
+  .backs{display:flex; gap:14px; justify-content:center; margin:18px 0 6px}
+  .card-back{
+    width:96px; aspect-ratio:2/3; border:1px solid var(--gold); border-radius:8px;
+    background:var(--navy-2); position:relative; cursor:pointer; flex:0 0 auto;
+    box-shadow:0 0 0 3px var(--navy-2), 0 0 0 4px var(--line);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px;
+  }
+  .card-back:hover{border-color:var(--gold-soft); transform:translateY(-3px)}
+  .card-back .glyph{font-size:30px; color:var(--gold); line-height:1}
+  .card-back .mini{font-size:9px; letter-spacing:.3em; color:var(--gold-dim)}
+  .card-back.shuffling{animation:sway 1.5s ease-in-out infinite}
+  .card-back.shuffling:nth-child(2){animation-delay:.15s}
+  .card-back.shuffling:nth-child(3){animation-delay:.3s}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-2deg)}75%{transform:translateY(-4px) rotate(2deg)}}
+  /* reading */
+  .q-echo{
+    text-align:center; color:var(--muted); font-style:italic; margin:4px 0 20px; font-size:15px;
+  }
+  .revealed-img{
+    width:min(280px,68vw); height:auto; aspect-ratio: 2 / 3; object-fit: contain;
+    margin:0 auto 20px; border:1px solid var(--line); border-radius:8px;
+  }
+  .reading-text{font-size:18px; line-height:1.75; margin:0 0 18px}
+  .hook{
+    border-left:2px solid var(--gold); padding:4px 0 4px 16px; color:var(--gold-soft);
+    font-size:16px; margin:0 0 26px;
+  }
+  .share-row{display:flex; gap:10px; margin:0 0 8px}
+  .share-row .btn{margin-top:0}
+  /* paywall */
+  .paywall{
+    border:1px solid var(--line); border-radius:8px; background:var(--navy-2);
+    padding:22px 20px; margin-top:28px;
+  }
+  .paywall h3{
+    font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:22px;
+    margin:0 0 8px; text-align:center;
+  }
+  .paywall p{margin:0 0 18px; color:var(--cream-dim); text-align:center}
+  .locked-row{margin:0 0 14px}
+  .locked-row .lab{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+  .locked-bar{
+    height:16px; border-radius:4px; margin-bottom:6px;
+    background:linear-gradient(90deg,rgba(201,162,39,.16),rgba(201,162,39,.05));
+    filter:blur(1px);
+  }
+  .locked-bar.short{width:62%}
+  .locked-tag{font-size:12px; color:var(--muted)}
+  /* unlocked */
+  .full-reading h3{
+    font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:22px; margin:0 0 14px;
+  }
+  .full-reading .field{margin-bottom:18px}
+  .full-reading .field .lab{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:4px}
+  .full-reading ol{margin:0; padding-left:22px}
+  .full-reading li{margin-bottom:8px}
+  /* deck gallery */
+  .deck-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:20px;
+  }
+  @media (min-width:560px){ .deck-grid{grid-template-columns:repeat(3,1fr)} }
+  .deck-card{background:transparent; border:0; padding:0; cursor:pointer; text-align:center; font-family:inherit}
+  .deck-card img{width:100%; height:auto; aspect-ratio: 2 / 3; object-fit: contain; border:1px solid var(--line); border-radius:6px}
+  .deck-card:hover img{border-color:var(--gold)}
+  .deck-card .nm{font-family:Georgia,"Times New Roman",serif; font-size:15px; color:var(--cream); margin:8px 0 0}
+  .deck-card .kw{font-size:11px; letter-spacing:.22em; color:var(--gold); margin:2px 0 0}
+  footer{margin-top:56px; border-top:1px solid rgba(201,162,39,.25); padding-top:24px; text-align:center}
+  footer p{font-size:13px; color:var(--muted); margin:0 0 8px}
+  .load-error{text-align:center; color:#E8A33D; padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header id="hero">
+    <p class="eyebrow">Twofold · Tarot</p>
+    <p class="tagline">First card free · Full reading $2.99</p>
+    <img class="hero-img" src="cover.webp" alt="Three tarot cards in gold line art on deep navy: the Sun, the Moon, the Star" width="2240" height="1120">
+    <h1>Ask the deck something you actually want to know.</h1>
+    <p class="subline">Draw one card free. If it lands, the full reading is $2.99.</p>
+    <ul class="trust">
+      <li>One card, free — no sign-up</li>
+      <li>Full reading $2.99, one-time</li>
+      <li>No subscription, ever</li>
+    </ul>
+
+    <label class="q-label" for="question">Your question</label>
+    <textarea id="question" rows="2" placeholder="What have you been circling?"></textarea>
+    <div class="examples">
+      <p>Example questions — tap one to fill it in:</p>
+      <button type="button" class="chip" data-q="Should I stay in this job or start looking?">“Should I stay in this job or start looking?”</button>
+      <button type="button" class="chip" data-q="Why does this keep happening with the same person?">“Why does this keep happening with the same person?”</button>
+      <button type="button" class="chip" data-q="What am I not seeing about this decision?">“What am I not seeing about this decision?”</button>
+    </div>
+    <p class="error" id="q-error" role="alert"></p>
+    <button type="button" class="btn" id="draw-btn">Draw my free card</button>
+    <p class="fineprint">Shuffled from the full 22-card Major Arcana</p>
+    <p class="notice hidden" id="notice" role="alert"></p>
+  </header>
+
+  <!-- ============ SHUFFLE ============ -->
+  <section id="shuffle" class="hidden" aria-live="polite">
+    <div class="shuffle-box">
+      <p>Shuffling. Keep your question in mind.</p>
+      <div class="backs">
+        <div class="card-back shuffling"><span class="glyph">☾</span><span class="mini">TWOFOLD</span></div>
+        <div class="card-back shuffling"><span class="glyph">✦</span><span class="mini">TWOFOLD</span></div>
+        <div class="card-back shuffling"><span class="glyph">☀</span><span class="mini">TWOFOLD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PICK ============ -->
+  <section id="pick" class="hidden">
+    <h2>Three cards. One is answering you.</h2>
+    <p class="center muted">Choose one.</p>
+    <div class="backs" id="pick-row"></div>
+  </section>
+
+  <!-- ============ READING ============ -->
+  <section id="reading" class="hidden">
+    <h2 id="reading-title">Your card</h2>
+    <p class="center muted" id="reading-sub">Here&rsquo;s what it says about your question.</p>
+    <p class="q-echo" id="q-echo"></p>
+    <img class="revealed-img" id="card-img" src="" alt="">
+    <p class="reading-text" id="free-text"></p>
+    <p class="hook" id="hook-text"></p>
+    <div class="share-row">
+      <button type="button" class="btn btn-ghost" id="share-btn">Share this card</button>
+    </div>
+
+    <!-- Paywall: paid content is NEVER rendered into the DOM before unlock.
+         These are only labels + blurred placeholder bars. -->
+    <div class="paywall" id="paywall">
+      <h3>Your card gave you the shape. This gives you the rest.</h3>
+      <p>The free card names what is happening. The full reading gives you the timing, three things to do this week, and the question to ask yourself next.</p>
+      <div class="locked-row">
+        <div class="lab">Timing</div>
+        <div class="locked-bar"></div>
+        <span class="locked-tag">Locked</span>
+      </div>
+      <div class="locked-row">
+        <div class="lab">Three things to do this week</div>
+        <div class="locked-bar"></div>
+        <div class="locked-bar short"></div>
+        <div class="locked-bar"></div>
+        <span class="locked-tag">Locked</span>
+      </div>
+      <div class="locked-row">
+        <div class="lab">The question to ask yourself next</div>
+        <div class="locked-bar short"></div>
+        <span class="locked-tag">Locked</span>
+      </div>
+      <button type="button" class="btn" id="checkout-btn">Continue to secure checkout — $2.99</button>
+      <p class="fineprint">One-time payment. No subscription, no email, no sign-up.</p>
+      <p class="fineprint">For entertainment purposes only. Not medical, legal, or financial advice.</p>
+    </div>
+
+    <!-- Unlocked full reading: rendered ONLY after ?unlocked=1. Paid content is
+         fetched encrypted (paid-data.enc.json) and decrypted with the key in the
+         URL hash (#k=...), which comes from the Gumroad post-purchase redirect. -->
+    <div class="full-reading hidden" id="full-reading">
+      <h3>Here&rsquo;s your full reading.</h3>
+      <div class="field">
+        <div class="lab">Timing</div>
+        <div id="paid-timing"></div>
+      </div>
+      <div class="field">
+        <div class="lab">Three things to do this week</div>
+        <ol id="paid-actions"></ol>
+      </div>
+      <div class="field">
+        <div class="lab">The question to ask yourself next</div>
+        <div id="paid-followup"></div>
+      </div>
+      <p class="muted" style="font-size:14px">This one is yours. Take a screenshot if you want to keep it.</p>
+    </div>
+
+    <button type="button" class="btn btn-ghost" id="again-btn" style="margin-top:28px">Ask a new question</button>
+    <p class="fineprint">For entertainment purposes only. Twofold readings are symbolic, not predictions.</p>
+    <p class="fineprint">Your reading is written by an AI reader working from tarot tradition — not a human psychic.</p>
+  </section>
+
+  <!-- ============ DECK GALLERY ============ -->
+  <section id="deck">
+    <h2>The full deck is in play</h2>
+    <p class="center muted">All 22 Major Arcana. Tap any card to see its free reading.</p>
+    <div class="deck-grid" id="deck-grid"></div>
+  </section>
+
+  <footer>
+    <p>Twofold — One card free. The full story, when you&rsquo;re ready.</p>
+    <p>For entertainment purposes only. Not medical, legal, or financial advice.</p>
+    <p>One card, free — no sign-up · Full reading $2.99, one-time · No subscription, ever</p>
+  </footer>
+
+</div>
+<script>
+"use strict";
+/* One constant for the checkout link. Change it here and it changes everywhere. */
+const GUMROAD_URL = "https://nadajun.gumroad.com/l/twofold-full-tarot-reading";
+
+const $ = (id) => document.getElementById(id);
+let CARDS = [];
+let currentCard = null;
+let currentQuestion = "";
+let paidCache = null;
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+/* Copy fallback for browsers without navigator.clipboard (or when it rejects).
+   Always calls done() so the button never silently does nothing. */
+function fallbackCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  if(done) done();
+}
+
+function showNotice(msg){
+  const n = $("notice");
+  n.textContent = msg;
+  n.classList.remove("hidden");
+  showSection("hero");
+}
+
+function showSection(id){
+  ["hero","shuffle","pick","reading"].forEach((s) => $(s).classList.toggle("hidden", s !== id));
+  if(id) $(id).scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function shortHook(hook){
+  return hook.length <= 40 ? hook : hook.slice(0, 37).replace(/\s+\S*$/, "") + "…";
+}
+
+function shareUrlFor(card){
+  const base = location.href.split("?")[0].split("#")[0];
+  return base + "?card=" + encodeURIComponent(card.slug);
+}
+
+/* ---------- render a reading (free; paywall unless unlocked) ---------- */
+function renderReading(card, opts){
+  opts = opts || {};
+  currentCard = card;
+  $("reading-title").textContent = "Your card: " + card.name + ".";
+  $("reading-sub").textContent = opts.unlocked
+    ? "Here\u2019s your full reading."
+    : "Here\u2019s what it says about your question.";
+  const echo = $("q-echo");
+  if(currentQuestion){
+    echo.textContent = "\u201C" + currentQuestion + "\u201D";
+    echo.classList.remove("hidden");
+  } else {
+    echo.classList.add("hidden");
+  }
+  const img = $("card-img");
+  img.src = card.image;
+  img.alt = card.name + " tarot card";
+  $("free-text").textContent = card.free;
+  $("hook-text").textContent = card.hook;
+  $("paywall").classList.toggle("hidden", !!opts.unlocked);
+  $("full-reading").classList.add("hidden");
+  showSection("reading");
+  if(opts.unlocked){
+    loadPaid(card);
+  } else {
+    try{ history.replaceState(null, "", shareUrlFor(card)); }catch(e){}
+  }
+}
+
+/* The unlock key arrives in the URL hash from the Gumroad post-purchase
+   redirect: ?unlocked=1&card=<slug>#k=<base64url AES-256 key>.
+   The key never touches the server or localStorage — it lives only in the link. */
+function getUnlockKey(){
+  try{
+    return new URLSearchParams(location.hash.slice(1)).get("k");
+  }catch(e){ return null; }
+}
+
+function b64urlToBytes(s){
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while(s.length % 4) s += "=";
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function loadPaid(card){
+  const fill = (paid) => {
+    $("paid-timing").textContent = paid.timing;
+    const ol = $("paid-actions");
+    ol.innerHTML = "";
+    paid.actions.forEach((a) => {
+      const li = document.createElement("li");
+      li.textContent = a;
+      ol.appendChild(li);
+    });
+    $("paid-followup").textContent = paid.follow_up;
+    $("full-reading").classList.remove("hidden");
+  };
+  /* Paid section stays locked (with a message) unless it can be decrypted. */
+  const locked = (msg) => {
+    $("paid-timing").textContent = msg;
+    $("paid-actions").innerHTML = "";
+    $("paid-followup").textContent = "";
+    $("full-reading").classList.remove("hidden");
+  };
+  if(paidCache && paidCache[card.slug]){ fill(paidCache[card.slug]); return; }
+  const keyB64 = getUnlockKey();
+  if(!keyB64 || !window.crypto || !crypto.subtle){
+    locked("This reading unlocks from the link in your Gumroad receipt — open this page from that link to see it.");
+    return;
+  }
+  fetch("paid-data.enc.json")
+    .then((r) => { if(!r.ok) throw new Error("paid data failed"); return r.json(); })
+    .then((enc) => {
+      const iv = b64urlToBytes(enc.iv);
+      const blob = b64urlToBytes(enc.data); /* ciphertext || 16-byte GCM tag */
+      return crypto.subtle.importKey("raw", b64urlToBytes(keyB64), "AES-GCM", false, ["decrypt"])
+        .then((key) => crypto.subtle.decrypt({name: "AES-GCM", iv: iv}, key, blob));
+    })
+    .then((plain) => JSON.parse(new TextDecoder().decode(plain)))
+    .then((data) => {
+      paidCache = data;
+      const paid = data[card.slug];
+      if(!paid) throw new Error("no paid entry");
+      fill(paid);
+    })
+    .catch(() => {
+      locked("The full reading could not be unlocked. Your purchase is safe — open this page from the link in your Gumroad receipt.");
+    });
+}
+
+/* ---------- draw flow ---------- */
+function startDraw(){
+  const q = $("question").value.trim();
+  if(q.length < 3){
+    $("q-error").textContent = "Give the deck a little more to work with.";
+    $("question").focus();
+    return;
+  }
+  $("q-error").textContent = "";
+  currentQuestion = q;
+  showSection("shuffle");
+  setTimeout(showPick, 1500);
+}
+
+function showPick(){
+  // 3 distinct random cards, face down
+  const pool = CARDS.slice();
+  const picks = [];
+  for(let i = 0; i < 3; i++){
+    picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  const row = $("pick-row");
+  row.innerHTML = "";
+  const glyphs = ["☾", "✦", "☀"];
+  picks.forEach((card, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card-back";
+    b.setAttribute("aria-label", "Pick card " + (i + 1));
+    b.innerHTML = '<span class="glyph">' + glyphs[i] + '</span><span class="mini">TWOFOLD</span>';
+    b.addEventListener("click", () => renderReading(card));
+    row.appendChild(b);
+  });
+  showSection("pick");
+}
+
+/* ---------- deck gallery ---------- */
+function renderDeck(){
+  const grid = $("deck-grid");
+  grid.innerHTML = "";
+  CARDS.forEach((card) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "deck-card";
+    b.innerHTML =
+      '<img src="' + esc(card.image) + '" alt="' + esc(card.name) + ' tarot card" loading="lazy">' +
+      '<p class="nm">' + esc(card.name) + '</p>' +
+      '<p class="kw">' + esc(card.keyword) + '</p>';
+    b.addEventListener("click", () => renderReading(card));
+    grid.appendChild(b);
+  });
+}
+
+/* ---------- init ---------- */
+function init(){
+  // example questions fill the input
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      $("question").value = chip.getAttribute("data-q");
+      $("q-error").textContent = "";
+      $("question").focus();
+    });
+  });
+  $("draw-btn").addEventListener("click", startDraw);
+  $("question").addEventListener("keydown", (e) => {
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); startDraw(); }
+  });
+  $("checkout-btn").addEventListener("click", () => {
+    /* Remember which card is being bought so the post-purchase return
+       (?unlocked=1, no card param) can restore it. */
+    if(currentCard){
+      try{ localStorage.setItem("twofold_card", currentCard.slug); }catch(e){}
+    }
+    window.open(GUMROAD_URL, "_blank", "noopener");
+  });
+  $("share-btn").addEventListener("click", () => {
+    if(!currentCard) return;
+    const text = "I drew " + currentCard.name + " on Twofold — " +
+      shortHook(currentCard.hook) + ". Ask the deck your own question: " +
+      shareUrlFor(currentCard);
+    const done = () => {
+      const btn = $("share-btn");
+      btn.textContent = "Copied.";
+      setTimeout(() => { btn.textContent = "Share this card"; }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+  $("again-btn").addEventListener("click", () => {
+    currentCard = null;
+    currentQuestion = "";
+    $("question").value = "";
+    try{ history.replaceState(null, "", location.href.split("?")[0].split("#")[0]); }catch(e){}
+    showSection("hero");
+  });
+
+  fetch("cards-data.json")
+    .then((r) => { if(!r.ok) throw new Error("deck failed"); return r.json(); })
+    .then((data) => {
+      CARDS = data.cards;
+      renderDeck();
+      // deep links: ?unlocked=1&card=<slug> or ?card=<slug>
+      const params = new URLSearchParams(location.search);
+      const unlocked = params.get("unlocked") === "1";
+      const slug = params.get("card");
+      let card = slug ? CARDS.find((c) => c.slug === slug) : null;
+      if(unlocked && !card){
+        // Post-purchase return without a card param: restore the card
+        // the buyer checked out with (saved on checkout click).
+        try{
+          const saved = localStorage.getItem("twofold_card");
+          if(saved) card = CARDS.find((c) => c.slug === saved) || null;
+        }catch(e){}
+      }
+      if(card){
+        renderReading(card, {unlocked: unlocked});
+      } else if(unlocked){
+        showNotice("Pick a card first, then check out — your reading unlocks here after payment.");
+      } else if(slug){
+        showNotice("Card not found — pick a card below to start your reading.");
+      }
+    })
+    .catch(() => {
+      const p = document.createElement("p");
+      p.className = "load-error";
+      p.textContent = "The deck didn\u2019t load. Your question is still here.";
+      $("hero").appendChild(p);
+    });
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
