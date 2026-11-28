@@ -221,6 +221,7 @@
     <p class="hook" id="hook-text"></p>
     <div class="share-row">
       <button type="button" class="btn btn-ghost" id="share-btn">Share this card</button>
+      <button type="button" class="btn btn-ghost" id="comment-btn">Copy as comment</button>
     </div>
 
     <!-- Paywall: paid content is NEVER rendered into the DOM before unlock.
@@ -546,6 +547,24 @@ function init(){
       const btn = $("share-btn");
       btn.textContent = "Copied.";
       setTimeout(() => { btn.textContent = "Share this card"; }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+  /* Comment copy: same card, written to paste as a comment anywhere.
+     No limit on copies — it is a plain clipboard write every click. */
+  $("comment-btn").addEventListener("click", () => {
+    if(!currentCard) return;
+    const text = "I drew " + currentCard.name + " on Twofold \uD83D\uDD2E — \u201C" +
+      shortHook(currentCard.hook) + "\u201D What did you draw? Free reading, no signup: " +
+      shareUrlFor(currentCard);
+    const done = () => {
+      const btn = $("comment-btn");
+      btn.textContent = "Copied.";
+      setTimeout(() => { btn.textContent = "Copy as comment"; }, 2000);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
