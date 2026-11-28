@@ -148,6 +148,15 @@
   .deck-card:hover img{border-color:var(--gold)}
   .deck-card .nm{font-family:Georgia,"Times New Roman",serif; font-size:15px; color:var(--cream); margin:8px 0 0}
   .deck-card .kw{font-size:11px; letter-spacing:.22em; color:var(--gold); margin:2px 0 0}
+  /* ad slots */
+  .ad-slot{margin:44px auto 0; display:flex; flex-direction:column; align-items:center; gap:14px}
+  .ad-slot .ad-label{
+    font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--muted); opacity:.75; margin:0;
+  }
+  .ad-slot .ad-body{display:flex; justify-content:center; width:100%; overflow:hidden}
+  .ad-slot .ad-body iframe{max-width:100%; border:0}
+  #ad-banner-slot{min-height:50px}
   footer{margin-top:56px; border-top:1px solid rgba(201,162,39,.25); padding-top:24px; text-align:center}
   footer p{font-size:13px; color:var(--muted); margin:0 0 8px}
   .load-error{text-align:center; color:#E8A33D; padding:40px 0}
@@ -272,6 +281,19 @@
     <h2>The full deck is in play</h2>
     <p class="center muted">All 22 Major Arcana. Tap any card to see its free reading.</p>
     <div class="deck-grid" id="deck-grid"></div>
+  </section>
+
+  <!-- ============ ADS ============ -->
+  <!-- Adsterra: Native Banner (unit 32540916) + Banner 320x50 (unit 32540917).
+       Kept below the reading/paywall flow so nothing covers the checkout button. -->
+  <section class="ad-slot" id="ad-slot" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-body" id="ad-native-slot">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3c4cc03dab8e1fbc4c2d5a9da89c340d"></script> <div id="container-3c4cc03dab8e1fbc4c2d5a9da89c340d"></div>
+    </div>
+    <div class="ad-body" id="ad-banner-slot">
+      <script> atOptions = { 'key' : '61dfb941fa17d7fa182d65041fa89841', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} }; </script> <script data-cfasync="false" src="https://bauval.org/22/61dfb941fa17d7fa182d65041fa89841"></script>
+    </div>
   </section>
 
   <footer>
