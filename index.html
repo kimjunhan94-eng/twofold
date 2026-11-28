@@ -134,6 +134,7 @@
     font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:22px; margin:0 0 14px;
   }
   .full-reading .field{margin-bottom:18px}
+  .long-reading p{font-size:18px; line-height:1.75; margin:0 0 18px}
   .full-reading .field .lab{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:4px}
   .full-reading ol{margin:0; padding-left:22px}
   .full-reading li{margin-bottom:8px}
@@ -245,6 +246,7 @@
          URL hash (#k=...), which comes from the Gumroad post-purchase redirect. -->
     <div class="full-reading hidden" id="full-reading">
       <h3>Here&rsquo;s your full reading.</h3>
+      <div class="long-reading" id="paid-long"></div>
       <div class="field">
         <div class="lab">Timing</div>
         <div id="paid-timing"></div>
@@ -384,6 +386,15 @@ function b64urlToBytes(s){
 
 function loadPaid(card){
   const fill = (paid) => {
+    const longEl = $("paid-long");
+    longEl.innerHTML = "";
+    (paid.long_reading || "").split(/\n\s*\n/).forEach((para) => {
+      const t = para.trim();
+      if(!t) return;
+      const p = document.createElement("p");
+      p.textContent = t;
+      longEl.appendChild(p);
+    });
     $("paid-timing").textContent = paid.timing;
     const ol = $("paid-actions");
     ol.innerHTML = "";
@@ -397,6 +408,7 @@ function loadPaid(card){
   };
   /* Paid section stays locked (with a message) unless it can be decrypted. */
   const locked = (msg) => {
+    $("paid-long").innerHTML = "";
     $("paid-timing").textContent = msg;
     $("paid-actions").innerHTML = "";
     $("paid-followup").textContent = "";
